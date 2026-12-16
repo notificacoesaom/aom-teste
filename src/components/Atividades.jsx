@@ -151,7 +151,7 @@ export default function Atividades() {
               </div>
 
               {/* Informação da atividade */}
-              <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+              <div className="p-6 sm:p-8 flex-1 flex flex-col justify-start gap-8">
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
@@ -221,7 +221,7 @@ export default function Atividades() {
                 </div>
 
                 {/* Galeria de Fotografias */}
-                <div className="mt-8 pt-6 border-t border-border">
+                <div className="mt-0 pt-6 border-t border-border">
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
                       <ImageIcon className="h-4 w-4 text-primary" />
