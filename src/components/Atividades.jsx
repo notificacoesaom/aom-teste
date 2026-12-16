@@ -10,23 +10,35 @@ import {
   X,
 } from "lucide-react";
 
-// Cartazes
+// =====================================================
+// CARTAZES DOS EVENTOS
+// =====================================================
+
 import cartazFeiraLuz from "../assets/cartaz-feira-da-luz-2026.jpeg";
 import cartazMorAves from "../assets/cartaz.jpeg";
 
-// Fotografias da MorAves 2026
+// =====================================================
+// GALERIA DE FOTOGRAFIAS - MORAVES 2026
+// Pasta: src/assets/moraves-2026/
+// =====================================================
+
 const imagensMorAves = import.meta.glob(
   "../assets/moraves-2026/*.webp",
   { eager: true, import: "default" }
 );
 
-// Fotografias da Feira da Luz 2026
+// =====================================================
+// GALERIA DE FOTOGRAFIAS - FEIRA DA LUZ 2026
+// Pasta: src/assets/feira-luz-2026/
+// Aceita JPG, JPEG, PNG e WEBP
+// =====================================================
+
 const imagensFeiraLuz = import.meta.glob(
   "../assets/feira-luz-2026/*.{jpg,jpeg,png,webp}",
   { eager: true, import: "default" }
 );
 
-// Organizar as fotografias por ordem do nome do ficheiro
+// Organizar fotografias por ordem numérica do nome
 const fotosMorAves = Object.entries(imagensMorAves)
   .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
   .map(([, url]) => url);
@@ -35,7 +47,10 @@ const fotosFeiraLuz = Object.entries(imagensFeiraLuz)
   .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
   .map(([, url]) => url);
 
-// Lista das atividades
+// =====================================================
+// LISTA DE ATIVIDADES
+// =====================================================
+
 const ATIVIDADES_LIST = [
   {
     id: "feira-luz-2026",
@@ -67,6 +82,10 @@ const ATIVIDADES_LIST = [
   },
 ];
 
+// =====================================================
+// COMPONENTE PRINCIPAL
+// =====================================================
+
 export default function Atividades() {
   const [filtro, setFiltro] = useState("todas");
   const [selectedImage, setSelectedImage] = useState(null);
@@ -77,10 +96,14 @@ export default function Atividades() {
   });
 
   return (
-    <section id="atividades" className="py-24 md:py-32 bg-secondary/20 relative">
-      <div className="container-page">
+    <section
+      id="atividades"
+      className="w-full py-16 md:py-24 bg-secondary/20 relative"
+    >
+      {/* CONTEÚDO COM LARGURA AUMENTADA */}
+      <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* Cabeçalho */}
+        {/* CABEÇALHO */}
         <div className="max-w-3xl mx-auto text-center">
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
             Dinâmica Associativa
@@ -95,7 +118,7 @@ export default function Atividades() {
             mensais de aves e reveja os melhores momentos dos nossos eventos.
           </p>
 
-          {/* Filtros */}
+          {/* FILTROS */}
           <div className="mt-8 flex flex-wrap justify-center gap-2">
             {[
               { valor: "todas", texto: "Todas as Atividades" },
@@ -117,15 +140,14 @@ export default function Atividades() {
           </div>
         </div>
 
-        {/* Cartões das atividades */}
-        <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-2">
+        {/* CARTÕES DOS EVENTOS */}
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 items-start gap-6 lg:gap-8">
           {atividadesFiltradas.map((ativ) => (
-            <div
+            <article
               key={ativ.id}
-              className="flex flex-col rounded-2xl border border-border bg-card overflow-hidden shadow-[var(--shadow-card)]"
+              className="w-full h-fit flex flex-col rounded-2xl border border-border bg-card overflow-hidden shadow-[var(--shadow-card)]"
             >
-
-              {/* Cartaz */}
+              {/* CARTAZ */}
               <div className="relative aspect-[4/3] w-full bg-secondary/60 border-b border-border overflow-hidden flex items-center justify-center p-2">
                 {ativ.cartaz ? (
                   <button
@@ -150,8 +172,10 @@ export default function Atividades() {
                 )}
               </div>
 
-              {/* Informação da atividade */}
-              <div className="p-6 sm:p-8 flex-1 flex flex-col justify-start gap-8">
+              {/* INFORMAÇÃO DO EVENTO */}
+              <div className="p-5 sm:p-7 flex flex-col gap-6">
+
+                {/* TIPO E ESTADO */}
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
@@ -164,6 +188,7 @@ export default function Atividades() {
                     </span>
                   </div>
 
+                  {/* TÍTULO E DESCRIÇÃO */}
                   <h3 className="mt-4 text-xl font-bold text-foreground">
                     {ativ.titulo}
                   </h3>
@@ -172,6 +197,7 @@ export default function Atividades() {
                     {ativ.descricao}
                   </p>
 
+                  {/* DATA E LOCAL */}
                   <div className="mt-6 space-y-2 text-sm text-muted-foreground">
                     <div className="flex items-center gap-2">
                       <Calendar className="h-4 w-4 text-primary shrink-0" />
@@ -185,44 +211,44 @@ export default function Atividades() {
                       <span>{ativ.local}</span>
                     </div>
                   </div>
-
-                  {/* Documentos */}
-                  {(ativ.regulamento || ativ.fichaInscricao) && (
-                    <div className="mt-6 pt-5 border-t border-border/60">
-                      <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground block mb-3">
-                        Documentos para Download
-                      </span>
-
-                      <div className="flex flex-col sm:flex-row gap-2">
-                        {ativ.regulamento && (
-                          <a
-                            href={ativ.regulamento}
-                            download
-                            className="flex items-center justify-center gap-2 rounded-xl border border-border bg-secondary/30 px-4 py-2.5 hover:bg-secondary transition text-xs font-semibold text-foreground flex-1"
-                          >
-                            <FileText className="h-4 w-4 text-primary" />
-                            Regulamento
-                          </a>
-                        )}
-
-                        {ativ.fichaInscricao && (
-                          <a
-                            href={ativ.fichaInscricao}
-                            download
-                            className="flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 hover:bg-primary-glow transition text-xs font-semibold text-primary-foreground flex-1 shadow-sm"
-                          >
-                            <Download className="h-4 w-4" />
-                            Ficha de Inscrição
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  )}
                 </div>
 
-                {/* Galeria de Fotografias */}
-                <div className="mt-0 pt-6 border-t border-border">
-                  <div className="flex items-center justify-between mb-3">
+                {/* DOCUMENTOS PARA DOWNLOAD */}
+                {(ativ.regulamento || ativ.fichaInscricao) && (
+                  <div className="pt-5 border-t border-border/60">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground block mb-3">
+                      Documentos para Download
+                    </span>
+
+                    <div className="flex flex-col sm:flex-row gap-2">
+                      {ativ.regulamento && (
+                        <a
+                          href={ativ.regulamento}
+                          download
+                          className="flex items-center justify-center gap-2 rounded-xl border border-border bg-secondary/30 px-4 py-2.5 hover:bg-secondary transition text-xs font-semibold text-foreground flex-1"
+                        >
+                          <FileText className="h-4 w-4 text-primary" />
+                          Regulamento
+                        </a>
+                      )}
+
+                      {ativ.fichaInscricao && (
+                        <a
+                          href={ativ.fichaInscricao}
+                          download
+                          className="flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 hover:bg-primary-glow transition text-xs font-semibold text-primary-foreground flex-1 shadow-sm"
+                        >
+                          <Download className="h-4 w-4" />
+                          Ficha de Inscrição
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                {/* GALERIA DE FOTOGRAFIAS */}
+                <div className="pt-5 border-t border-border">
+                  <div className="flex items-center justify-between mb-4">
                     <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
                       <ImageIcon className="h-4 w-4 text-primary" />
                       Galeria de Fotos
@@ -236,14 +262,14 @@ export default function Atividades() {
                   </div>
 
                   {ativ.fotos.length > 0 ? (
-                    <div className="grid grid-cols-3 gap-2">
+                    <div className="grid grid-cols-3 sm:grid-cols-3 lg:grid-cols-4 gap-2">
                       {ativ.fotos.map((foto, index) => (
                         <button
                           key={index}
                           type="button"
                           onClick={() => setSelectedImage(foto)}
                           aria-label={`Ampliar fotografia ${index + 1} de ${ativ.titulo}`}
-                          className="aspect-square rounded-lg overflow-hidden border border-border cursor-zoom-in hover:opacity-90 transition hover:scale-[1.03] focus:outline-none focus:ring-2 focus:ring-primary"
+                          className="aspect-square w-full rounded-lg overflow-hidden border border-border cursor-zoom-in hover:opacity-90 transition hover:scale-[1.03] focus:outline-none focus:ring-2 focus:ring-primary"
                         >
                           <img
                             src={foto}
@@ -255,7 +281,7 @@ export default function Atividades() {
                       ))}
                     </div>
                   ) : (
-                    <div className="rounded-xl border border-dashed border-border bg-secondary/30 p-5 text-center">
+                    <div className="rounded-xl border border-dashed border-border bg-secondary/30 p-6 text-center">
                       <ImageIcon className="h-8 w-8 mx-auto text-primary/40 mb-2" />
                       <p className="text-xs text-muted-foreground">
                         Ainda não existem fotografias disponíveis para este evento.
@@ -264,12 +290,12 @@ export default function Atividades() {
                   )}
                 </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>
 
-      {/* Modal de ampliação */}
+      {/* JANELA DE AMPLIAÇÃO DAS FOTOGRAFIAS */}
       {selectedImage && (
         <div
           className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-200"
@@ -282,7 +308,7 @@ export default function Atividades() {
           aria-label="Imagem ampliada"
         >
           <div
-            className="relative max-w-5xl max-h-[90vh] w-full flex items-center justify-center"
+            className="relative max-w-6xl max-h-[90vh] w-full flex items-center justify-center"
             onClick={(e) => e.stopPropagation()}
           >
             <button
