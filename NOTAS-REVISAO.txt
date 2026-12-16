@@ -1,0 +1,30 @@
+AOM — primeira fase da reorganização do site
+
+O QUE FOI PREPARADO
+- Navegação por páginas através de hash routes, compatível com GitHub Pages:
+  #/ (Início), #/associacao, #/atividades, #/exposicoes, #/anilhas e #/contactos.
+- Cabeçalho comum, menu desktop e menu móvel com os mesmos destinos.
+- Botão destacado Área de Sócios no canto superior direito.
+- Destino do botão configurável pela variável VITE_PORTAL_URL.
+- Mantido o projeto React + TypeScript + Vite e o base './' para GitHub Pages.
+- Configurado o alias @ no Vite para resolver os imports @/...
+- Página inicial reorganizada e páginas individuais criadas.
+- Estado da Feira da Luz 2026 alterado para Realizada, uma vez que a data já passou.
+- Retirado o contador decrescente da MorAves 2026 e identificada a edição como concluída.
+- Removido o ícone de Instagram que apontava para '#', por não existir endereço configurado.
+- Corrigidos caminhos dos documentos para funcionarem com o base path do GitHub Pages.
+
+CONFIGURAÇÃO DO PORTAL
+O endereço predefinido está como https://portal.aomontemor.pt, mas é apenas o endereço planeado.
+Só ficará funcional depois de existir o domínio/subdomínio e de o Ubuntu Server + Cloudflare Tunnel estarem configurados.
+Para alterar o endereço, definir VITE_PORTAL_URL no ambiente de publicação.
+
+PONTOS A CONFIRMAR ANTES DE PUBLICAR
+1. A página A Associação ainda contém texto provisório sobre a história, missão e visão. Aguardamos o texto oficial da Direção. Os órgãos sociais foram confirmados pelo utilizador como corretos e foram mantidos sem alterações.
+2. A página Atividades apresenta as duas iniciativas mais recentes: Feira da Luz 2026 e MorAves 2026. O cartaz da MorAves indica 21–22 de novembro de 2026, enquanto a informação anteriormente comunicada para o evento foi 19–22 de novembro. Confirmar as datas antes de publicar.
+3. Confirmar se o endereço de Instagram da associação existe; o link antigo estava vazio (#) e foi retirado.
+4. Confirmar se o link FOP usado na ficha MorAves continua correto para consulta do evento concluído.
+5. O botão Área de Sócios aponta para o subdomínio planeado, ainda não configurado.
+
+TESTES
+Não foi possível concluir a instalação das dependências neste ambiente: npm install excedeu o tempo limite em duas tentativas. Por isso, esta versão ainda precisa de ser testada localmente com npm install e npm run build antes de substituir a versão publicada.
