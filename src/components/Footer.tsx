@@ -1,4 +1,6 @@
 
+import { useState } from "react";
+
 import {
   Mail,
   Phone,
@@ -10,10 +12,10 @@ import {
   Check,
 } from "lucide-react";
 
-import { useState } from "react";
 import logo from "@/assets/aom.png";
 
 const IBAN = "PT50 0045 6390 4020 2141 2033 8";
+const IBAN_SEM_ESPACOS = IBAN.replace(/\s/g, "");
 
 export default function Footer() {
   const [copiado, setCopiado] = useState(false);
@@ -31,7 +33,7 @@ export default function Footer() {
   return (
     <footer className="bg-primary text-primary-foreground">
 
-      <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:gap-12 lg:py-16">
+      <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10 lg:py-16">
 
         {/* Coluna 1 - Identidade */}
         <div>
@@ -158,7 +160,7 @@ export default function Footer() {
         </div>
 
         {/* Coluna 4 - Inscrição e quotas */}
-        <div id="inscricao">
+        <div id="inscricao" className="min-w-0">
 
           <h3 className="mb-5 text-lg font-bold uppercase tracking-wide">
             Inscrição e Quotas
@@ -171,40 +173,38 @@ export default function Footer() {
             </strong>
           </p>
 
-          {/* IBAN */}
-          <div className="mt-5 rounded-xl border border-primary-foreground/15 bg-primary-foreground/10 p-4">
+          {/* IBAN - apresentação numa única linha */}
+          <div className="mt-5 w-full rounded-xl border border-primary-foreground/15 bg-primary-foreground/10 p-4">
 
-            <span className="mb-2 block text-xs font-bold uppercase tracking-[0.18em] opacity-75">
+            <span className="mb-3 block text-xs font-bold uppercase tracking-[0.18em] opacity-75">
               IBAN
             </span>
 
-            <div className="flex items-center justify-between gap-2">
-
-              <span className="break-all font-mono text-sm font-semibold tracking-wide">
-                {IBAN}
+            <div className="w-full overflow-x-auto overscroll-x-contain pb-1">
+              <span className="block w-max whitespace-nowrap font-mono text-sm font-bold tracking-normal text-primary-foreground">
+                {IBAN_SEM_ESPACOS}
               </span>
-
-              <button
-                type="button"
-                onClick={copiarIBAN}
-                title="Copiar IBAN"
-                aria-label="Copiar IBAN"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary-foreground/10 transition hover:bg-primary-foreground/20 focus:outline-none focus:ring-2 focus:ring-primary-foreground"
-              >
-                {copiado ? (
-                  <Check className="h-5 w-5" />
-                ) : (
-                  <Copy className="h-5 w-5" />
-                )}
-              </button>
-
             </div>
 
-            {copiado && (
-              <p className="mt-2 text-xs font-semibold">
-                IBAN copiado!
-              </p>
-            )}
+            <button
+              type="button"
+              onClick={copiarIBAN}
+              title="Copiar IBAN"
+              aria-label="Copiar IBAN"
+              className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg bg-primary-foreground/15 px-4 py-3 text-sm font-semibold transition hover:bg-primary-foreground/25 focus:outline-none focus:ring-2 focus:ring-primary-foreground"
+            >
+              {copiado ? (
+                <>
+                  <Check className="h-5 w-5" />
+                  IBAN copiado!
+                </>
+              ) : (
+                <>
+                  <Copy className="h-5 w-5" />
+                  Copiar IBAN
+                </>
+              )}
+            </button>
 
           </div>
 
