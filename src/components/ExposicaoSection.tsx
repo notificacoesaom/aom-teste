@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { CalendarDays, MapPin, Clock, FileText, Award, Download, Image as ImageIcon, X } from "lucide-react";
 import { EXPOSICOES_HISTORICO } from "@/data/exposicoesData";
+import galeriaMoraves2026 from "@/assets/moraves-2026/galeria.json";
 
 export default function ExposicaoSection() {
   // Estado para controlar a imagem selecionada para o modal (lightbox)
@@ -18,13 +19,20 @@ export default function ExposicaoSection() {
     );
   }
 
-  // Caminho relativo para carregar as imagens da pasta galeria-2026
-  const imagensModules = import.meta.glob<{ default: string }>(
-    '../assets/galeria-2026/*.{jpg,jpeg,png,webp}', 
-    { eager: true }
-  );
+  // Carregar as fotografias da galeria MorAves 2026
+const imagensModules = import.meta.glob<string>(
+  "../assets/moraves-2026/*.webp",
+  { eager: true, import: "default" }
+);
 
-  const listaFotos = Object.values(imagensModules).map((mod) => mod.default);
+const listaFotos = galeriaMoraves2026
+  .map((foto) => ({
+    ...foto,
+    url: imagensModules[`../assets/moraves-2026/${foto.src}`],
+  }))
+  .filter(
+    (foto): foto is typeof foto & { url: string } => Boolean(foto.url)
+  );
 
   return (
     <section id={`exposicao-${info.ano}`} className="py-24 bg-background text-foreground relative overflow-hidden border-t border-border/40">
@@ -125,15 +133,15 @@ export default function ExposicaoSection() {
 
           {listaFotos.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {listaFotos.map((fotoUrl, index) => (
+              {listaFotos.map((foto, index) => (
                 <div 
                   key={index} 
-                  onClick={() => setImagemSelecionada(fotoUrl)}
+                  onClick={() => setImagemSelecionada(foto.url)}
                   className="group relative aspect-video rounded-xl overflow-hidden bg-muted border border-border/80 shadow-sm transition hover:shadow-md cursor-pointer"
                 >
                   <img 
-                    src={fotoUrl} 
-                    alt={`Foto ${index + 1} Exposição ${info.ano}`} 
+                    src={foto.url}
+                    alt={foto.alt}
                     className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300 p-2"
                   />
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors flex items-center justify-center">
@@ -146,7 +154,7 @@ export default function ExposicaoSection() {
             <div className="text-center py-12 border border-dashed border-border rounded-xl bg-background/50">
               <ImageIcon className="h-10 w-10 mx-auto text-muted-foreground/40 mb-3" />
               <p className="text-sm font-medium text-muted-foreground">Ainda não existem fotografias publicadas.</p>
-              <p className="text-xs text-muted-foreground/70 mt-1">Basta colocar as imagens na pasta <code className="bg-muted px-1.5 py-0.5 rounded text-primary">src/assets/galeria-{info.ano}/</code> para aparecerem aqui.</p>
+              <p className="text-xs text-muted-foreground/70 mt-1">Basta colocar as imagens na pasta <code className="bg-muted px-1.5 py-0.5 rounded text-primary">src/assets/moraves-2026/</code> para aparecerem aqui.</p>
             </div>
           )}
         </div>
