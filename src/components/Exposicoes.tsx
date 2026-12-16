@@ -82,7 +82,7 @@ export default function Exposicoes() {
             </div>
 
             <a
-              href="#exposicao-2026"
+              href="#/exposicoes"
               className="mt-9 inline-flex items-center justify-center rounded-full border border-white/40 px-6 py-4 text-base font-bold text-white transition hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[oklch(0.22_0.04_160)]"
             >
               Ver informação da exposição
