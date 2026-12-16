@@ -19,7 +19,6 @@ import cartazMorAves from "../assets/cartaz.jpeg";
 
 // =====================================================
 // GALERIA DE FOTOGRAFIAS - MORAVES 2026
-// Pasta: src/assets/moraves-2026/
 // =====================================================
 
 const imagensMorAves = import.meta.glob(
@@ -29,8 +28,6 @@ const imagensMorAves = import.meta.glob(
 
 // =====================================================
 // GALERIA DE FOTOGRAFIAS - FEIRA DA LUZ 2026
-// Pasta: src/assets/feira-luz-2026/
-// Aceita JPG, JPEG, PNG e WEBP
 // =====================================================
 
 const imagensFeiraLuz = import.meta.glob(
@@ -38,7 +35,7 @@ const imagensFeiraLuz = import.meta.glob(
   { eager: true, import: "default" }
 );
 
-// Organizar fotografias por ordem numérica do nome
+// Organizar fotografias por ordem numérica
 const fotosMorAves = Object.entries(imagensMorAves)
   .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
   .map(([, url]) => url);
@@ -88,7 +85,7 @@ const ATIVIDADES_LIST = [
 
 export default function Atividades() {
   const [filtro, setFiltro] = useState("todas");
-  const [selectedImage, setSelectedImage] = useState(null);
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
   const atividadesFiltradas = ATIVIDADES_LIST.filter((ativ) => {
     if (filtro === "todas") return true;
@@ -100,26 +97,25 @@ export default function Atividades() {
       id="atividades"
       className="w-full py-16 md:py-24 bg-secondary/20 relative"
     >
-      {/* CONTEÚDO COM LARGURA AUMENTADA */}
       <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* CABEÇALHO */}
-        <div className="max-w-3xl mx-auto text-center">
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+        <div className="max-w-4xl mx-auto text-center">
+          <span className="text-sm md:text-base font-bold uppercase tracking-[0.2em] text-primary">
             Dinâmica Associativa
           </span>
 
-          <h2 className="mt-3 text-3xl font-bold text-foreground sm:text-4xl md:text-5xl">
+          <h2 className="mt-4 text-3xl sm:text-4xl md:text-5xl font-bold text-foreground">
             Atividades, Mostras e Eventos
           </h2>
 
-          <p className="mt-6 text-base leading-relaxed text-muted-foreground">
+          <p className="mt-6 text-lg md:text-xl leading-relaxed text-muted-foreground">
             Acompanhe a nossa agenda anual, participe nas mostras e cedências
             mensais de aves e reveja os melhores momentos dos nossos eventos.
           </p>
 
           {/* FILTROS */}
-          <div className="mt-8 flex flex-wrap justify-center gap-2">
+          <div className="mt-9 flex flex-wrap justify-center gap-3">
             {[
               { valor: "todas", texto: "Todas as Atividades" },
               { valor: "Feira Anual", texto: "Feira Anual (Montemor)" },
@@ -128,7 +124,7 @@ export default function Atividades() {
               <button
                 key={opcao.valor}
                 onClick={() => setFiltro(opcao.valor)}
-                className={`rounded-full px-5 py-2 text-sm font-semibold transition ${
+                className={`rounded-full px-5 py-3 text-base font-semibold transition ${
                   filtro === opcao.valor
                     ? "bg-primary text-primary-foreground shadow"
                     : "bg-card border border-border text-foreground hover:bg-secondary"
@@ -141,7 +137,7 @@ export default function Atividades() {
         </div>
 
         {/* CARTÕES DOS EVENTOS */}
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 items-start gap-6 lg:gap-8">
+        <div className="mt-14 grid grid-cols-1 md:grid-cols-2 items-start gap-6 lg:gap-8">
           {atividadesFiltradas.map((ativ) => (
             <article
               key={ativ.id}
@@ -164,8 +160,8 @@ export default function Atividades() {
                   </button>
                 ) : (
                   <div className="flex flex-col items-center justify-center p-6 text-center text-muted-foreground">
-                    <ImageIcon className="h-10 w-10 text-primary/40 mb-2" />
-                    <span className="text-xs font-semibold">
+                    <ImageIcon className="h-12 w-12 text-primary/40 mb-3" />
+                    <span className="text-base font-semibold">
                       Espaço para Cartaz Oficial
                     </span>
                   </div>
@@ -173,41 +169,40 @@ export default function Atividades() {
               </div>
 
               {/* INFORMAÇÃO DO EVENTO */}
-              <div className="p-5 sm:p-7 flex flex-col gap-6">
+              <div className="p-6 sm:p-8 flex flex-col gap-7">
 
-                {/* TIPO E ESTADO */}
+                {/* TIPO, ESTADO E DESCRIÇÃO */}
                 <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-                      <Tag className="h-3 w-3" />
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <span className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-2 text-sm font-bold text-primary">
+                      <Tag className="h-4 w-4" />
                       {ativ.tipo}
                     </span>
 
-                    <span className="text-xs font-bold px-3 py-1 rounded-full bg-muted text-muted-foreground">
+                    <span className="text-sm font-bold px-4 py-2 rounded-full bg-muted text-muted-foreground">
                       {ativ.estado}
                     </span>
                   </div>
 
-                  {/* TÍTULO E DESCRIÇÃO */}
-                  <h3 className="mt-4 text-xl font-bold text-foreground">
+                  <h3 className="mt-5 text-2xl md:text-3xl font-bold text-foreground leading-snug">
                     {ativ.titulo}
                   </h3>
 
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
                     {ativ.descricao}
                   </p>
 
                   {/* DATA E LOCAL */}
-                  <div className="mt-6 space-y-2 text-sm text-muted-foreground">
-                    <div className="flex items-center gap-2">
-                      <Calendar className="h-4 w-4 text-primary shrink-0" />
-                      <span className="font-medium text-foreground">
+                  <div className="mt-7 space-y-4 text-base md:text-lg text-muted-foreground">
+                    <div className="flex items-start gap-3">
+                      <Calendar className="h-6 w-6 text-primary shrink-0 mt-0.5" />
+                      <span className="font-semibold text-foreground">
                         {ativ.data}
                       </span>
                     </div>
 
-                    <div className="flex items-center gap-2">
-                      <MapPin className="h-4 w-4 text-primary shrink-0" />
+                    <div className="flex items-start gap-3">
+                      <MapPin className="h-6 w-6 text-primary shrink-0 mt-0.5" />
                       <span>{ativ.local}</span>
                     </div>
                   </div>
@@ -215,19 +210,19 @@ export default function Atividades() {
 
                 {/* DOCUMENTOS PARA DOWNLOAD */}
                 {(ativ.regulamento || ativ.fichaInscricao) && (
-                  <div className="pt-5 border-t border-border/60">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground block mb-3">
+                  <div className="pt-6 border-t border-border/60">
+                    <span className="text-sm font-bold uppercase tracking-wider text-muted-foreground block mb-4">
                       Documentos para Download
                     </span>
 
-                    <div className="flex flex-col sm:flex-row gap-2">
+                    <div className="flex flex-col sm:flex-row gap-3">
                       {ativ.regulamento && (
                         <a
                           href={ativ.regulamento}
                           download
-                          className="flex items-center justify-center gap-2 rounded-xl border border-border bg-secondary/30 px-4 py-2.5 hover:bg-secondary transition text-xs font-semibold text-foreground flex-1"
+                          className="flex items-center justify-center gap-2 rounded-xl border border-border bg-secondary/30 px-5 py-3 hover:bg-secondary transition text-base font-semibold text-foreground flex-1"
                         >
-                          <FileText className="h-4 w-4 text-primary" />
+                          <FileText className="h-5 w-5 text-primary" />
                           Regulamento
                         </a>
                       )}
@@ -236,9 +231,9 @@ export default function Atividades() {
                         <a
                           href={ativ.fichaInscricao}
                           download
-                          className="flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 hover:bg-primary-glow transition text-xs font-semibold text-primary-foreground flex-1 shadow-sm"
+                          className="flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 hover:bg-primary/90 transition text-base font-semibold text-primary-foreground flex-1 shadow-sm"
                         >
-                          <Download className="h-4 w-4" />
+                          <Download className="h-5 w-5" />
                           Ficha de Inscrição
                         </a>
                       )}
@@ -247,14 +242,14 @@ export default function Atividades() {
                 )}
 
                 {/* GALERIA DE FOTOGRAFIAS */}
-                <div className="pt-5 border-t border-border">
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                      <ImageIcon className="h-4 w-4 text-primary" />
+                <div className="pt-6 border-t border-border">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+                    <span className="text-base font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-2">
+                      <ImageIcon className="h-5 w-5 text-primary" />
                       Galeria de Fotos
                     </span>
 
-                    <span className="text-xs text-muted-foreground italic">
+                    <span className="text-sm text-muted-foreground">
                       {ativ.fotos.length > 0
                         ? `${ativ.fotos.length} fotografias`
                         : "Fotografias em breve"}
@@ -262,7 +257,7 @@ export default function Atividades() {
                   </div>
 
                   {ativ.fotos.length > 0 ? (
-                    <div className="grid grid-cols-3 sm:grid-cols-3 lg:grid-cols-4 gap-2">
+                    <div className="grid grid-cols-3 sm:grid-cols-3 lg:grid-cols-4 gap-3">
                       {ativ.fotos.map((foto, index) => (
                         <button
                           key={index}
@@ -281,9 +276,9 @@ export default function Atividades() {
                       ))}
                     </div>
                   ) : (
-                    <div className="rounded-xl border border-dashed border-border bg-secondary/30 p-6 text-center">
-                      <ImageIcon className="h-8 w-8 mx-auto text-primary/40 mb-2" />
-                      <p className="text-xs text-muted-foreground">
+                    <div className="rounded-xl border border-dashed border-border bg-secondary/30 p-7 text-center">
+                      <ImageIcon className="h-10 w-10 mx-auto text-primary/40 mb-3" />
+                      <p className="text-base text-muted-foreground">
                         Ainda não existem fotografias disponíveis para este evento.
                       </p>
                     </div>
