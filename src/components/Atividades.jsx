@@ -1,10 +1,41 @@
-import { useState } from "react";
-import { Calendar, MapPin, Image as ImageIcon, Tag, FileText, Download, X } from "lucide-react";
 
-// 1. Importa os cartazes a partir de src/assets
+import { useState } from "react";
+import {
+  Calendar,
+  MapPin,
+  Image as ImageIcon,
+  Tag,
+  FileText,
+  Download,
+  X,
+} from "lucide-react";
+
+// Cartazes
 import cartazFeiraLuz from "../assets/cartaz-feira-da-luz-2026.jpeg";
 import cartazMorAves from "../assets/cartaz.jpeg";
 
+// Fotografias da MorAves 2026
+const imagensMorAves = import.meta.glob(
+  "../assets/moraves-2026/*.webp",
+  { eager: true, import: "default" }
+);
+
+// Fotografias da Feira da Luz 2026
+const imagensFeiraLuz = import.meta.glob(
+  "../assets/feira-luz-2026/*.{jpg,jpeg,png,webp}",
+  { eager: true, import: "default" }
+);
+
+// Organizar as fotografias por ordem do nome do ficheiro
+const fotosMorAves = Object.entries(imagensMorAves)
+  .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
+  .map(([, url]) => url);
+
+const fotosFeiraLuz = Object.entries(imagensFeiraLuz)
+  .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
+  .map(([, url]) => url);
+
+// Lista das atividades
 const ATIVIDADES_LIST = [
   {
     id: "feira-luz-2026",
@@ -12,12 +43,13 @@ const ATIVIDADES_LIST = [
     tipo: "Feira Anual",
     data: "2 a 7 de Setembro de 2026",
     local: "Parque Municipal de Exposições, Montemor-o-Novo",
-    descricao: "Visite o nosso espaço na Feira da Luz e descubra uma grande variedade de aves de diferentes espécies e mutações, criadas pelos nossos associados.",
+    descricao:
+      "Visite o nosso espaço na Feira da Luz e descubra uma grande variedade de aves de diferentes espécies e mutações, criadas pelos nossos associados.",
     estado: "Realizada",
     cartaz: cartazFeiraLuz,
     regulamento: `${import.meta.env.BASE_URL}docs/Regulamento-Feira-da-Luz-2026.pdf`,
     fichaInscricao: `${import.meta.env.BASE_URL}docs/Ficha-inscricao-feira-da-luz-2026.pdf`,
-    fotos: [],
+    fotos: fotosFeiraLuz,
   },
   {
     id: "mora-ves-2026",
@@ -25,12 +57,13 @@ const ATIVIDADES_LIST = [
     tipo: "Exposição",
     data: "21 e 22 de Novembro de 2026",
     local: "Pavilhão do Parque das Feiras, Montemor-o-Novo",
-    descricao: "Primeira edição da Exposição Ornitológica MorAves, organizada pela Associação Ornitológica Montemorense.",
+    descricao:
+      "Primeira edição da Exposição Ornitológica MorAves, organizada pela Associação Ornitológica Montemorense.",
     estado: "Realizada",
     cartaz: cartazMorAves,
     regulamento: "",
     fichaInscricao: "",
-    fotos: [],
+    fotos: fotosMorAves,
   },
 ];
 
@@ -46,90 +79,120 @@ export default function Atividades() {
   return (
     <section id="atividades" className="py-24 md:py-32 bg-secondary/20 relative">
       <div className="container-page">
+
+        {/* Cabeçalho */}
         <div className="max-w-3xl mx-auto text-center">
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Dinâmica Associativa</span>
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+            Dinâmica Associativa
+          </span>
+
           <h2 className="mt-3 text-3xl font-bold text-foreground sm:text-4xl md:text-5xl">
             Atividades, Mostras e Eventos
           </h2>
+
           <p className="mt-6 text-base leading-relaxed text-muted-foreground">
-            Acompanhe a nossa agenda anual, participe nas mostras e cedências mensais de aves e reveja os melhores momentos dos nossos eventos.
+            Acompanhe a nossa agenda anual, participe nas mostras e cedências
+            mensais de aves e reveja os melhores momentos dos nossos eventos.
           </p>
 
+          {/* Filtros */}
           <div className="mt-8 flex flex-wrap justify-center gap-2">
-            <button
-              onClick={() => setFiltro("todas")}
-              className={`rounded-full px-5 py-2 text-sm font-semibold transition ${
-                filtro === "todas" ? "bg-primary text-primary-foreground shadow" : "bg-card border border-border text-foreground hover:bg-secondary"
-              }`}
-            >
-              Todas as Atividades
-            </button>
-            <button
-              onClick={() => setFiltro("Feira Anual")}
-              className={`rounded-full px-5 py-2 text-sm font-semibold transition ${
-                filtro === "Feira Anual" ? "bg-primary text-primary-foreground shadow" : "bg-card border border-border text-foreground hover:bg-secondary"
-              }`}
-            >
-              Feira Anual (Montemor)
-            </button>
-            <button
-              onClick={() => setFiltro("Exposição")}
-              className={`rounded-full px-5 py-2 text-sm font-semibold transition ${
-                filtro === "Exposição" ? "bg-primary text-primary-foreground shadow" : "bg-card border border-border text-foreground hover:bg-secondary"
-              }`}
-            >
-              Exposições
-            </button>
+            {[
+              { valor: "todas", texto: "Todas as Atividades" },
+              { valor: "Feira Anual", texto: "Feira Anual (Montemor)" },
+              { valor: "Exposição", texto: "Exposições" },
+            ].map((opcao) => (
+              <button
+                key={opcao.valor}
+                onClick={() => setFiltro(opcao.valor)}
+                className={`rounded-full px-5 py-2 text-sm font-semibold transition ${
+                  filtro === opcao.valor
+                    ? "bg-primary text-primary-foreground shadow"
+                    : "bg-card border border-border text-foreground hover:bg-secondary"
+                }`}
+              >
+                {opcao.texto}
+              </button>
+            ))}
           </div>
         </div>
 
+        {/* Cartões das atividades */}
         <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-2">
           {atividadesFiltradas.map((ativ) => (
-            <div key={ativ.id} className="flex flex-col rounded-2xl border border-border bg-card overflow-hidden shadow-[var(--shadow-card)]">
-              
-              {/* Espaço do Cartaz */}
+            <div
+              key={ativ.id}
+              className="flex flex-col rounded-2xl border border-border bg-card overflow-hidden shadow-[var(--shadow-card)]"
+            >
+
+              {/* Cartaz */}
               <div className="relative aspect-[4/3] w-full bg-secondary/60 border-b border-border overflow-hidden flex items-center justify-center p-2">
                 {ativ.cartaz ? (
-                  <img src={ativ.cartaz} alt={ativ.titulo} className="w-full h-full object-contain cursor-pointer hover:scale-105 transition duration-300" onClick={() => setSelectedImage(ativ.cartaz)} />
+                  <button
+                    type="button"
+                    className="w-full h-full cursor-zoom-in"
+                    onClick={() => setSelectedImage(ativ.cartaz)}
+                    aria-label={`Ampliar cartaz de ${ativ.titulo}`}
+                  >
+                    <img
+                      src={ativ.cartaz}
+                      alt={ativ.titulo}
+                      className="w-full h-full object-contain hover:scale-105 transition duration-300"
+                    />
+                  </button>
                 ) : (
                   <div className="flex flex-col items-center justify-center p-6 text-center text-muted-foreground">
                     <ImageIcon className="h-10 w-10 text-primary/40 mb-2" />
-                    <span className="text-xs font-semibold">Espaço para Cartaz Oficial</span>
+                    <span className="text-xs font-semibold">
+                      Espaço para Cartaz Oficial
+                    </span>
                   </div>
                 )}
               </div>
 
+              {/* Informação da atividade */}
               <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-                      <Tag className="h-3 w-3" /> {ativ.tipo}
+                      <Tag className="h-3 w-3" />
+                      {ativ.tipo}
                     </span>
-                    <span className={`text-xs font-bold px-3 py-1 rounded-full ${ativ.estado === 'Próxima' ? 'bg-emerald-500/10 text-emerald-600' : 'bg-muted text-muted-foreground'}`}>
+
+                    <span className="text-xs font-bold px-3 py-1 rounded-full bg-muted text-muted-foreground">
                       {ativ.estado}
                     </span>
                   </div>
 
-                  <h3 className="mt-4 text-xl font-bold text-foreground">{ativ.titulo}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{ativ.descricao}</p>
+                  <h3 className="mt-4 text-xl font-bold text-foreground">
+                    {ativ.titulo}
+                  </h3>
+
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {ativ.descricao}
+                  </p>
 
                   <div className="mt-6 space-y-2 text-sm text-muted-foreground">
                     <div className="flex items-center gap-2">
                       <Calendar className="h-4 w-4 text-primary shrink-0" />
-                      <span className="font-medium text-foreground">{ativ.data}</span>
+                      <span className="font-medium text-foreground">
+                        {ativ.data}
+                      </span>
                     </div>
+
                     <div className="flex items-center gap-2">
                       <MapPin className="h-4 w-4 text-primary shrink-0" />
                       <span>{ativ.local}</span>
                     </div>
                   </div>
 
-                  {/* Documentos Oficiais */}
+                  {/* Documentos */}
                   {(ativ.regulamento || ativ.fichaInscricao) && (
                     <div className="mt-6 pt-5 border-t border-border/60">
                       <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground block mb-3">
                         Documentos para Download
                       </span>
+
                       <div className="flex flex-col sm:flex-row gap-2">
                         {ativ.regulamento && (
                           <a
@@ -141,6 +204,7 @@ export default function Atividades() {
                             Regulamento
                           </a>
                         )}
+
                         {ativ.fichaInscricao && (
                           <a
                             href={ativ.fichaInscricao}
@@ -156,61 +220,83 @@ export default function Atividades() {
                   )}
                 </div>
 
-                {/* Galeria de Fotos Interativa */}
+                {/* Galeria de Fotografias */}
                 <div className="mt-8 pt-6 border-t border-border">
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                      <ImageIcon className="h-4 w-4 text-primary" /> Galeria de Fotos
+                      <ImageIcon className="h-4 w-4 text-primary" />
+                      Galeria de Fotos
                     </span>
+
                     <span className="text-xs text-muted-foreground italic">
-                      {ativ.fotos && ativ.fotos.length > 0 ? `${ativ.fotos.length} fotos (clica para ampliar)` : "Em breve"}
+                      {ativ.fotos.length > 0
+                        ? `${ativ.fotos.length} fotografias`
+                        : "Fotografias em breve"}
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2">
-                    {ativ.fotos && ativ.fotos.length > 0 ? (
-                      ativ.fotos.map((foto, index) => (
-                        <div 
-                          key={index} 
+                  {ativ.fotos.length > 0 ? (
+                    <div className="grid grid-cols-3 gap-2">
+                      {ativ.fotos.map((foto, index) => (
+                        <button
+                          key={index}
+                          type="button"
                           onClick={() => setSelectedImage(foto)}
-                          className="h-20 rounded-lg overflow-hidden border border-border cursor-pointer hover:opacity-85 transition transform hover:scale-[1.03]"
+                          aria-label={`Ampliar fotografia ${index + 1} de ${ativ.titulo}`}
+                          className="aspect-square rounded-lg overflow-hidden border border-border cursor-zoom-in hover:opacity-90 transition hover:scale-[1.03] focus:outline-none focus:ring-2 focus:ring-primary"
                         >
-                          <img src={foto} alt={`Foto ${index + 1}`} className="w-full h-full object-contain" />
-                        </div>
-                      ))
-                    ) : (
-                      <>
-                        <div className="h-20 rounded-lg bg-secondary/50 border border-dashed border-border flex items-center justify-center text-[10px] text-muted-foreground">Foto 1</div>
-                        <div className="h-20 rounded-lg bg-secondary/50 border border-dashed border-border flex items-center justify-center text-[10px] text-muted-foreground">Foto 2</div>
-                        <div className="h-20 rounded-lg bg-secondary/50 border border-dashed border-border flex items-center justify-center text-[10px] text-muted-foreground">Foto 3</div>
-                      </>
-                    )}
-                  </div>
+                          <img
+                            src={foto}
+                            alt={`Fotografia ${index + 1} de ${ativ.titulo}`}
+                            loading="lazy"
+                            className="w-full h-full object-cover"
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="rounded-xl border border-dashed border-border bg-secondary/30 p-5 text-center">
+                      <ImageIcon className="h-8 w-8 mx-auto text-primary/40 mb-2" />
+                      <p className="text-xs text-muted-foreground">
+                        Ainda não existem fotografias disponíveis para este evento.
+                      </p>
+                    </div>
+                  )}
                 </div>
-
               </div>
             </div>
           ))}
         </div>
       </div>
 
-      {/* Janela Modal (Lightbox) para expandir qualquer imagem */}
+      {/* Modal de ampliação */}
       {selectedImage && (
-        <div 
+        <div
           className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-200"
           onClick={() => setSelectedImage(null)}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") setSelectedImage(null);
+          }}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Imagem ampliada"
         >
-          <div className="relative max-w-5xl max-h-[90vh] w-full flex items-center justify-center" onClick={(e) => e.stopPropagation()}>
+          <div
+            className="relative max-w-5xl max-h-[90vh] w-full flex items-center justify-center"
+            onClick={(e) => e.stopPropagation()}
+          >
             <button
+              type="button"
               onClick={() => setSelectedImage(null)}
               className="absolute -top-12 right-0 sm:right-4 rounded-full bg-white/10 hover:bg-white/20 p-2 text-white transition flex items-center justify-center shadow-lg"
-              aria-label="Fechar"
+              aria-label="Fechar imagem"
             >
               <X className="h-6 w-6" />
             </button>
-            <img 
-              src={selectedImage} 
-              alt="Imagem ampliada" 
+
+            <img
+              src={selectedImage}
+              alt="Imagem ampliada"
               className="max-h-[85vh] max-w-full rounded-2xl object-contain shadow-2xl border border-white/10"
             />
           </div>
