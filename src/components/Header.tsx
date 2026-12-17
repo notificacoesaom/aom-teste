@@ -66,7 +66,7 @@ export default function Header() {
         </a>
 
         {/* Menu horizontal - apenas em ecrãs largos */}
-        <div className="hidden min-w-0 flex-1 justify-center xl:flex">
+        <div className="hidden min-w-0 flex-1 justify-center 2xl:flex">
           <Navbar />
         </div>
 
@@ -91,7 +91,7 @@ export default function Header() {
             aria-expanded={open}
             aria-controls="menu-mobile"
             onClick={() => setOpen((value) => !value)}
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-border bg-background text-foreground shadow-sm transition hover:bg-muted focus:outline-none focus:ring-2 focus:ring-primary xl:hidden"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-border bg-background text-foreground shadow-sm transition hover:bg-muted focus:outline-none focus:ring-2 focus:ring-primary 2xl:hidden"
           >
             {open ? (
               <X className="h-6 w-6" />
@@ -107,7 +107,7 @@ export default function Header() {
       {open && (
         <div
           id="menu-mobile"
-          className="border-t border-border bg-background shadow-lg xl:hidden"
+          className="border-t border-border bg-background shadow-lg 2xl:hidden"
         >
           <nav
             aria-label="Navegação móvel"
