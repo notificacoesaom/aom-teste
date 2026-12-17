@@ -5,7 +5,7 @@ export function Navbar() {
   return (
     <nav
       aria-label="Navegação principal"
-      className="hidden items-center justify-center gap-3 xl:flex 2xl:gap-5"
+      className="hidden items-center justify-center gap-3 2xl:flex 2xl:gap-5"
     >
       {NAVIGATION.map((item) => (
         <a
