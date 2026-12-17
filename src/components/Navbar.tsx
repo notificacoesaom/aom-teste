@@ -5,13 +5,13 @@ export function Navbar() {
   return (
     <nav
       aria-label="Navegação principal"
-      className="hidden items-center justify-center gap-3 2xl:flex 2xl:gap-5"
+      className="flex w-full items-center justify-center gap-8"
     >
       {NAVIGATION.map((item) => (
         <a
           key={item.href}
           href={item.href}
-          className="whitespace-nowrap text-sm font-bold text-foreground transition-colors hover:text-primary 2xl:text-base"
+          className="whitespace-nowrap py-3 text-base font-bold text-foreground transition-colors hover:text-primary"
         >
           {item.label}
         </a>
