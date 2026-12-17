@@ -36,55 +36,55 @@ export default function Header() {
           : "border-border/40 bg-background/95 backdrop-blur-md"
       }`}
     >
-      <div className="container-page flex min-h-20 items-center gap-4 py-3 xl:min-h-24 xl:gap-5">
+      {/* Primeira linha: logótipo e Área de Sócios */}
+      <div className="container-page flex min-h-20 items-center justify-between gap-4 py-3 lg:min-h-24">
 
-        {/* Logótipo e identificação */}
         <a
           href="#/"
           aria-label="AOM - Página inicial"
-          className="flex shrink-0 items-center gap-3"
+          className="flex min-w-0 shrink-0 items-center gap-3"
         >
           <img
             src={logo}
             alt="Logótipo da Associação Ornitológica Montemorense"
-            className="h-12 w-12 shrink-0 object-contain sm:h-14 sm:w-14 xl:h-16 xl:w-16"
+            className="h-12 w-12 shrink-0 object-contain sm:h-14 sm:w-14 lg:h-16 lg:w-16"
           />
 
           <span className="flex flex-col leading-tight">
-            <span className="whitespace-nowrap font-display text-base font-bold text-foreground sm:text-lg xl:text-xl">
+            <span className="whitespace-nowrap font-display text-base font-bold text-foreground sm:text-lg lg:text-xl">
               Associação Ornitológica
             </span>
 
-            <span className="whitespace-nowrap font-display text-base font-bold text-foreground sm:text-lg xl:text-xl">
+            <span className="whitespace-nowrap font-display text-base font-bold text-foreground sm:text-lg lg:text-xl">
               Montemorense
             </span>
 
-            <span className="mt-1 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground sm:text-sm">
+            <span className="mt-1 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
               Desde 2005
             </span>
           </span>
         </a>
 
-        {/* Menu horizontal - apenas em ecrãs largos */}
-        <div className="hidden min-w-0 flex-1 justify-center 2xl:flex">
-          <Navbar />
-        </div>
-
-        {/* Área de sócios e menu móvel */}
-        <div className="ml-auto flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
 
           <a
             href={PORTAL_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-4 text-sm font-bold text-primary-foreground shadow-sm transition hover:bg-primary/90 sm:px-5 xl:h-12 xl:px-5 xl:text-base"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-primary px-4 text-sm font-bold text-primary-foreground shadow-sm transition hover:bg-primary/90 sm:px-5 lg:h-12 lg:px-6 lg:text-base"
           >
             <UserRound className="h-5 w-5 shrink-0" />
-            <span className="hidden sm:inline">Área de Sócios</span>
-            <span className="sm:hidden">Sócios</span>
+
+            <span className="hidden sm:inline">
+              Área de Sócios
+            </span>
+
+            <span className="sm:hidden">
+              Sócios
+            </span>
           </a>
 
-          {/* Menu hambúrguer para ecrãs mais pequenos */}
+          {/* Menu móvel e tablet */}
           <button
             type="button"
             aria-label={open ? "Fechar menu" : "Abrir menu"}
@@ -103,7 +103,14 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Menu móvel */}
+      {/* Segunda linha: navegação completa no computador */}
+      <div className="hidden border-t border-border/60 2xl:block">
+        <div className="container-page flex min-h-14 items-center justify-center">
+          <Navbar />
+        </div>
+      </div>
+
+      {/* Menu móvel e tablet */}
       {open && (
         <div
           id="menu-mobile"
