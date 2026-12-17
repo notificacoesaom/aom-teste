@@ -24,6 +24,7 @@ export default function Header() {
     const closeMenu = () => setOpen(false);
 
     window.addEventListener("hashchange", closeMenu);
+
     return () => window.removeEventListener("hashchange", closeMenu);
   }, []);
 
@@ -35,55 +36,55 @@ export default function Header() {
           : "border-border/40 bg-background/95 backdrop-blur-md"
       }`}
     >
-      <div className="container-page flex min-h-20 items-center gap-3 py-3 lg:min-h-24 lg:gap-5">
+      <div className="container-page flex min-h-20 items-center gap-4 py-3 xl:min-h-24 xl:gap-5">
 
         {/* Logótipo e identificação */}
         <a
           href="#/"
           aria-label="AOM - Página inicial"
-          className="flex min-w-0 shrink-0 items-center gap-3"
+          className="flex shrink-0 items-center gap-3"
         >
           <img
             src={logo}
             alt="Logótipo da Associação Ornitológica Montemorense"
-            className="h-12 w-12 shrink-0 object-contain sm:h-14 sm:w-14 lg:h-16 lg:w-16"
+            className="h-12 w-12 shrink-0 object-contain sm:h-14 sm:w-14 xl:h-16 xl:w-16"
           />
 
-          <span className="flex min-w-0 flex-col leading-tight">
-            <span className="whitespace-nowrap font-display text-sm font-bold text-foreground sm:text-base lg:text-lg">
+          <span className="flex flex-col leading-tight">
+            <span className="whitespace-nowrap font-display text-base font-bold text-foreground sm:text-lg xl:text-xl">
               Associação Ornitológica
             </span>
 
-            <span className="whitespace-nowrap font-display text-sm font-bold text-foreground sm:text-base lg:text-lg">
+            <span className="whitespace-nowrap font-display text-base font-bold text-foreground sm:text-lg xl:text-xl">
               Montemorense
             </span>
 
-            <span className="mt-1 text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground sm:text-xs">
+            <span className="mt-1 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground sm:text-sm">
               Desde 2005
             </span>
           </span>
         </a>
 
-        {/* Menu principal - computador */}
+        {/* Menu horizontal - apenas em ecrãs largos */}
         <div className="hidden min-w-0 flex-1 justify-center xl:flex">
           <Navbar />
         </div>
 
-        {/* Área de sócios e botão de menu */}
-        <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
+        {/* Área de sócios e menu móvel */}
+        <div className="ml-auto flex shrink-0 items-center gap-2">
 
           <a
             href={PORTAL_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-3 text-sm font-bold text-primary-foreground shadow-sm transition hover:bg-primary/90 sm:px-5 lg:h-12 lg:px-6"
+            className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-4 text-sm font-bold text-primary-foreground shadow-sm transition hover:bg-primary/90 sm:px-5 xl:h-12 xl:px-5 xl:text-base"
           >
             <UserRound className="h-5 w-5 shrink-0" />
             <span className="hidden sm:inline">Área de Sócios</span>
             <span className="sm:hidden">Sócios</span>
           </a>
 
-          {/* Só aparece em telemóveis e tablets */}
+          {/* Menu hambúrguer para ecrãs mais pequenos */}
           <button
             type="button"
             aria-label={open ? "Fechar menu" : "Abrir menu"}
@@ -98,10 +99,11 @@ export default function Header() {
               <Menu className="h-6 w-6" />
             )}
           </button>
+
         </div>
       </div>
 
-      {/* Menu móvel e tablet */}
+      {/* Menu móvel */}
       {open && (
         <div
           id="menu-mobile"
