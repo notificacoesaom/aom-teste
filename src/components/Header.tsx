@@ -39,31 +39,29 @@ export default function Header() {
       {/* Primeira linha: logótipo e Área de Sócios */}
       <div className="container-page flex min-h-20 items-center justify-between gap-4 py-3 lg:min-h-24">
 
-        <a
-          href="#/"
-          aria-label="AOM - Página inicial"
-          className="flex min-w-0 shrink-0 items-center gap-3"
-        >
-          <img
-            src={logo}
-            alt="Logótipo da Associação Ornitológica Montemorense"
-            className="h-12 w-12 shrink-0 object-contain sm:h-14 sm:w-14 lg:h-16 lg:w-16"
-          />
+      
+<a
+  href="#/"
+  aria-label="AOM - Página inicial"
+  className="flex min-w-0 shrink-0 items-center gap-3"
+>
+  <img
+    src={logo}
+    alt="Logótipo da Associação Ornitológica Montemorense"
+    className="h-12 w-12 shrink-0 object-contain sm:h-14 sm:w-14 lg:h-16 lg:w-16"
+  />
 
-          <span className="flex flex-col leading-tight">
-            <span className="whitespace-nowrap font-display text-base font-bold text-foreground sm:text-lg lg:text-xl">
-              Associação Ornitológica
-            </span>
+  <span className="flex flex-col leading-tight">
+    <span className="whitespace-nowrap font-display text-base font-bold text-foreground sm:text-lg lg:text-xl">
+      Associação Ornitológica Montemorense
+    </span>
 
-            <span className="whitespace-nowrap font-display text-base font-bold text-foreground sm:text-lg lg:text-xl">
-              Montemorense
-            </span>
+    <span className="mt-1 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
+      Desde 2005
+    </span>
+  </span>
+</a>
 
-            <span className="mt-1 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
-              Desde 2005
-            </span>
-          </span>
-        </a>
 
         <div className="flex shrink-0 items-center gap-2">
 
