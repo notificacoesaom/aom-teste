@@ -64,9 +64,9 @@ export default function Header() {
           href={PORTAL_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="hidden shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-bold text-primary-foreground shadow-sm transition hover:bg-primary/90 2xl:inline-flex"
+          className="hidden shrink-0 items-center justify-center gap-3 rounded-full bg-primary px-7 py-4 text-base font-bold text-primary-foreground shadow-sm transition hover:bg-primary/90 2xl:inline-flex"
         >
-          <UserRound className="h-5 w-5" />
+          <UserRound className="h-6 w-6" />
           Área de Sócios
         </a>
       </div>
